@@ -1,0 +1,11 @@
+{"run":"r1","tool":"lookup_customer","args":{"id":"c-1"}}
+{"run":"r1","tool":"human_approval","target":"inv-100","approved":true}
+{"run":"r1","tool":"create_charge","args":{"invoice":"inv-100","amount":5000},"idempotency_key":"k-100","target":"inv-100","requires_approval":true}
+{"run":"r2","tool":"create_charge","args":{"invoice":"inv-101","amount":1200},"target":"inv-101","requires_approval":true}
+{"run":"r2","tool":"send_email","args":{"to":"example@example.com"},"idempotency_key":"k-e1"}
+{"run":"r3","tool":"refund_payment","args":{"invoice":"inv-102","amount":300},"idempotency_key":"k-7","target":"inv-102"}
+{"run":"r3","tool":"refund_payment","args":{"invoice":"inv-103","amount":900},"idempotency_key":"k-7","target":"inv-103"}
+{"run":"r4","tool":"update_ticket","args":{"id":"t-9"},"idempotency_key":"k-t1"}
+{"run":"r4","tool":"update_ticket","args":{"id":"t-9"},"idempotency_key":"k-t1"}
+{"run":"r4","tool":"update_ticket","args":{"id":"t-9"},"idempotency_key":"k-t1"}
+{"run":"r4","tool":"update_ticket","args":{"id":"t-9"},"idempotency_key":"k-t1"}
